@@ -10,7 +10,7 @@ to contribute is to open an issue.
 
 If you think there are a good reason to open an issue for **spaceporn-doc**,
 you should. Here some of these reasons (but there are many more):
-1. A fix. As mentioned in this [README](wiki), the author is not a pro
+1. A fix. As mentioned in this [README](/), the author is not a pro
 graphic developer. In addition he is not a teacher and is not a native english
 speaker. So there are potentially a lot of thing that can be improved. So if
 you think you found:
