@@ -23,7 +23,7 @@ advise you to do some reading/testing first.
 
 - tiawl/trapped_in_a_while_loop
 
-## 0. Setup
+# 0. Setup
 
 In this tutorial we will only write a fragment shader. We do not need any
 other shader to make it. We will write this shader on
@@ -78,9 +78,9 @@ We have this one:
 
 And we have the same Y axis. It is time to draw something !
 
-## 1. Circles
+# 1. Circles
 
-### 1.1. A circled light
+## 1.1. A circled light
 
 For this shader, we have to draw a lot of circled light. So before going
 further we need to understand how to draw a lonely circled light. One of the
@@ -149,6 +149,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 |![light](https://user-images.githubusercontent.com/87819933/201040584-2184bdc6-a0c8-40ce-a54e-c6dcdf86fb24.png)|
 |:--:|
 
-## 2. Swirls
-## 3. Stars
-## 4. Details
+# 2. Swirls
+
+# 3. Stars
+
+# 4. Details
