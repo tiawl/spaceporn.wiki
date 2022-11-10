@@ -23,23 +23,23 @@ advise you to do some reading/testing first.
 
 ## Table of contents
 
-0) [Setup](starfield/0_setup)</br>
+0) [Setup](starfield_0)</br>
 1) Circles</br>
-1.1. [A circled light](starfield/1_1_a_circled_light)</br>
-1.2. [Circles grid](starfield/1_2_circles_grid)</br>
-1.3. [Randomize the circles grid](starfield/1_3_rd_circles_grid)</br>
-1.4. [Parametrize circles grid](starfield/1_4_param_circles_grid)</br>
-1.5. [Shape the circles grid](starfield/1_5_shape_circles_grid)</br>
+1.1. [A circled light](starfield_1_1)</br>
+1.2. [Circles grid](starfield_1_2)</br>
+1.3. [Randomize the circles grid](starfield_1_3)</br>
+1.4. [Parametrize circles grid](starfield_1_4)</br>
+1.5. [Shape the circles grid](starfield_1_5)</br>
 2) Swirls</br>
-2.1. [Check pattern](starfield/2_1_check_pattern)</br>
-2.2. [A swirl](starfield/2_2_a_swirl)</br>
-2.3. [Swirls grid](starfield/2_3_swirls_grid)</br>
+2.1. [Check pattern](starfield_2_1)</br>
+2.2. [A swirl](starfield_2_2)</br>
+2.3. [Swirls grid](starfield_2_3)</br>
 3) Stars</br>
-3.1. [A cross](starfield/3_1_a_cross)</br>
-3.2. [Crosses grid](starfield/3_2_crosses_grid)</br>
-3.3. [Randomize the crosses grid](starfield/3_3_rd_crosses_grid)</br>
-3.4. [Star types](starfield/3_4_star_types)</br>
-4) [Details](starfield/4_details)</br>
+3.1. [A cross](starfield_3_1)</br>
+3.2. [Crosses grid](starfield_3_2)</br>
+3.3. [Randomize the crosses grid](starfield_3_3)</br>
+3.4. [Star types](starfield_3_4)</br>
+4) [Details](starfield_4)</br>
 
 ## Author
 
