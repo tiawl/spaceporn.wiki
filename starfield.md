@@ -23,7 +23,7 @@ advise you to do some reading/testing first.
 
 ## Table of contents
 
-- `0.` [Setup](starfield 0.)
+- `0.` [Setup](starfield-0.)
 - `1.` Circles
     - `1.1.` [A circled light](starfield 1.1.)
     - `1.2.` [Circles grid](starfield 1.2.)
