@@ -15,7 +15,7 @@ understand them. This is why:
 
 ## Contributing
 
-Here are the [instructions](CONTRIBUTING.md).
+Here are the [instructions](CONTRIBUTING).
 
 ## Available tutorials
 
