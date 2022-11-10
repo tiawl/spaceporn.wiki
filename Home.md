@@ -10,8 +10,3 @@ ressources found on Internet). So details are explained the way the author
 understand them. This is why:
 - tutorials can leak some knowledges and/or precision,
 - articles/tutorials are linked as mush as possible.
-
-## Online shaders
-
-- [swirl planet](https://www.shadertoy.com/view/NdjyDV)
-- [starfield](https://www.shadertoy.com/view/fsjBzy)
