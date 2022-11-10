@@ -24,7 +24,7 @@ advise you to do some reading/testing first.
 ## Table of contents
 
 - 0. [Setup](starfield_0)
-- 1. Circles
+- \1. Circles
     - 1.1. [A circled light](starfield_1_1)
     - 1.2. [Circles grid](starfield_1_2)
     - 1.3. [Randomize the circles grid](starfield_1_3)
