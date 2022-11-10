@@ -25,11 +25,11 @@ advise you to do some reading/testing first.
 
 0. [Setup](starfield_0)</br>
 1. Circles</br>
-    1. [A circled light](starfield_1_1)</br>
-    2. [Circles grid](starfield_1_2)</br>
-    3. [Randomize the circles grid](starfield_1_3)</br>
-    4. [Parametrize circles grid](starfield_1_4)</br>
-    5. [Shape the circles grid](starfield_1_5)</br>
+    1.1. [A circled light](starfield_1_1)</br>
+    1.2. [Circles grid](starfield_1_2)</br>
+    1.3. [Randomize the circles grid](starfield_1_3)</br>
+    1.4. [Parametrize circles grid](starfield_1_4)</br>
+    1.5. [Shape the circles grid](starfield_1_5)</br>
 2. Swirls</br>
 2.1. [Check pattern](starfield_2_1)</br>
 2.2. [A swirl](starfield_2_2)</br>
