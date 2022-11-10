@@ -4,7 +4,7 @@ Because this part of this repository is mainly documentation for learning
 purpose and not coding, make a pull request is not well-suited. The best way
 to contribute is to open an issue.
 
-## Why should I open an issue ?
+**Why should I open an issue ?**
 
 If you think there are a good reason to open an issue for **spaceporn-doc**,
 you should. Here some of these reasons (but there are many more):
