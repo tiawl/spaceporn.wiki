@@ -23,23 +23,23 @@ advise you to do some reading/testing first.
 
 ## Table of contents
 
-- `0.` [Setup](starfield-0.)
-- `1.` Circles
-    - `1.1.` [A circled light](starfield 1.1.)
-    - `1.2.` [Circles grid](starfield 1.2.)
-    - `1.3.` [Randomize the circles grid](starfield 1.3.)
-    - `1.4.` [Parametrize circles grid](starfield_1_4)
-    - `1.5.` [Shape the circles grid](starfield_1_5)
-- `2.` Swirls
-    - `2.1.` [Check pattern](starfield_2_1)
-2.2. [A swirl](starfield_2_2)
-2.3. [Swirls grid](starfield_2_3)
-3. Stars
-3.1. [A cross](starfield_3_1)
-3.2. [Crosses grid](starfield_3_2)
-3.3. [Randomize the crosses grid](starfield_3_3)
-3.4. [Star types](starfield_3_4)
-4. [Details](starfield_4)
+- `0` [Setup](starfield-0)
+- `1` Circles
+    - `1.1` [A circled light](starfield-1.1)
+    - `1.2` [Circles grid](starfield-1.2)
+    - `1.3` [Randomize the circles grid](starfield-1.3)
+    - `1.4` [Parametrize circles grid](starfield-1.4)
+    - `1.5` [Shape the circles grid](starfield-1.5)
+- `2` Swirls
+    - `2.1` [Check pattern](starfield-2.1)
+    - `2.2` [A swirl](starfield-2.2)
+    - `2.3` [Swirls grid](starfield-2.3)
+- `3` Stars
+    - `3.1` [A cross](starfield-3.1)
+    - `3.2` [Crosses grid](starfield-3.2)
+    - `3.3` [Randomize the crosses grid](starfield-3.3)
+    - `3.4` [Star types](starfield-3.4)
+- `4` [Details](starfield-4)
 
 ## Author
 
