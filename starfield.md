@@ -78,4 +78,7 @@ We have this one:
 
 And we have the same Y axis. It is time to draw something !
 
-
+## 1. Circles
+## 2. Swirls
+## 3. Stars
+## 4. Details
