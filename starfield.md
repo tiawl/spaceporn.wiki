@@ -6,7 +6,7 @@ this [tutorial shader]() but I will go further to describe GLSL details.
 
 ## Before starting
 
-If you did not, you should read this [README](/doc/README.md) first.
+If you did not, you should read the [home page](home) first.
 
 ## Prerequites
 
