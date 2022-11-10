@@ -11,14 +11,6 @@ understand them. This is why:
 - tutorials can leak some knowledges and/or precision,
 - articles/tutorials are linked as mush as possible.
 
-## Contributing
-
-Here are the [instructions](CONTRIBUTING).
-
-## Available tutorials
-
-- [starfield](starfield/README.md) (in progress)
-
 ## Online shaders
 
 - [swirl planet](https://www.shadertoy.com/view/NdjyDV)
