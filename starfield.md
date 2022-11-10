@@ -676,6 +676,184 @@ Here the expected result:
 
 # 2. Swirls
 
+## 2.1. Check pattern
+
+This new chapter is also a fresh start: I swear we are not going to draw a
+circle again. Instead, we are going to draw swirls. A lot of swirls. And what
+we have already done before, will really speed up the process. But before
+drawing swirls, we will draw a check pattern. For this shader we will draw
+swirls to displace pixel's UV coordinates so we will only see our swirls if we
+have something to displace. I choosed a check pattern because it gives our
+swirls a nice looking but we are not going to use this check pattern in the
+main result of this tutorial. So you can use any pattern you want to highlight
+your swirls and skip this section.
+
+Drawing a check pattern can be done with the `floor(v)` builtin function. I
+already talk about it in the last section of this tutorial. This allow us
+to split UV coordinates system into squares because this function returns the
+integer part of its parameter `v`. To draw squares with alternating colors we
+need to check `S` the sum of the two axis of the truncated UV. If the result
+is even the current pixel will be brighter otherwise it will be darker. To
+check the mathematic parity of the result, we can use the `mod(v, b)` builtin
+function which returns `v` modulo `b` (where `v` is `S` and `b` is `2.0`. If
+`mod(S, 2.0)` is less than `1.0`, `S` is even, so the current pixel is
+brighter otherwise its odd and the pixel is darker:
+
+```glsl
+void mainImage(out vec4 fragColor, in vec2 fragCoord)
+{
+  vec2 UV = fragCoord / iResolution.y;
+
+  // Number of squares vertically
+  float squares = 2.0;
+
+  // Split UV cordinates system into squares
+  vec2 truncated_UV = floor(UV * squares);
+
+  // Check mathematic parity of the sum of the 2 axis of the truncated UV
+  bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
+
+  // If sum is odd, color is darker
+  fragColor = vec4(vec3(0.2 + (is_brighter ? 0.2 : 0.0)), 1.0);
+}
+```
+
+This is the first version of our check pattern:
+
+|![check1](https://user-images.githubusercontent.com/87819933/201046761-2b42e40e-f5e5-4cf6-b896-8c99e1551f64.png)|
+|:--:|
+
+To improve this check pattern, we also want to display alternating colors for
+squares' diagonals. To achieve this task, we are going to draw another check
+pattern above the first one with a 45° rotation. A common way to make a
+[2D vectorial rotation](https://en.wikipedia.org/wiki/Rotation_(mathematics)#Two_dimensions)
+is to define this function (`angle` parameter is in radians not in degrees):
+
+```glsl
+vec2 rotate(vec2 UV, float angle)
+{
+  return UV * mat2(cos(angle), -sin(angle),
+                   sin(angle),  cos(angle));
+}
+```
+
+Secondly, we need to find the number of squares with a size equal to the
+diagonal length of a square from the first check pattern. Before computing
+this, we need to find the size of a square from the second check pattern.
+Thanks to the **Synchronize our viewports** part from the
+[0. Setup](0_setup.md) section of this tutorial, we know that the viewport
+vertical axis is equal to `1.0`. Hopefully for us the diagonal of the square
+we are searching is equal this vertical axis (so it is equal to `1.0`):
+
+|![diag_check](https://user-images.githubusercontent.com/87819933/201046665-cd641607-cb9e-48a5-8499-e30c123695a0.png)|
+|:--:|
+
+Thanks to this information, now we should be able to compute the size of a
+square from the second check pattern. For this we only need to apply
+Pythagorean theorem on `ABD` isoceles right-angled triangle:
+
+![maths1](https://user-images.githubusercontent.com/87819933/201046492-1d779db5-367b-4b4b-87a5-0a999fc0b0c9.png)
+
+Because we know that: ![maths4](https://user-images.githubusercontent.com/87819933/201046559-0f1ba86e-0e81-4d67-ab09-8440ee63b0be.png)
+
+We can symplify this equation like this:
+
+![maths2](https://user-images.githubusercontent.com/87819933/201046475-0ec58a46-2a7e-415f-b39a-28570ce19e09.png)
+
+And because we know that: ![maths5](https://user-images.githubusercontent.com/87819933/201046576-4faf2109-ba11-4238-9438-659def84b472.png)
+
+We can symplify this equation like this:
+
+![maths3](https://user-images.githubusercontent.com/87819933/201046424-69d2e7fd-ab20-44d8-8bfb-41d2d7dd7170.png)
+
+Then, we are going to divide the vertical size of our viewport (which is
+`1.0`) by the size of a square from the second check pattern. We should find
+the number of squares with a size equal to the diagonal length of a square
+from the first check pattern:
+
+![maths6](https://user-images.githubusercontent.com/87819933/201046345-15494128-ab6a-49cc-ab80-fb3c77452df4.png)
+
+Finally we use this number to draw the second check pattern:
+
+```glsl
+void mainImage(out vec4 fragColor, in vec2 fragCoord)
+{
+  vec2 UV = fragCoord / iResolution.y;
+
+  // 45° rotation
+  UV = rotate(UV, 0.7853);
+
+  // Number of squares with a size equal to the diagonal length of a square from the first check pattern
+  float squares = sqrt(2.0);
+
+  // Split UV cordinates system into squares
+  vec2 truncated_UV = floor(UV * squares);
+
+  // Check mathematic parity of the sum of the 2 axis of the truncated UV
+  bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
+
+  // If sum is odd, color is darker
+  fragColor = vec4(vec3(0.2 + (is_brighter ? 0.2 : 0.0)), 1.0);
+}
+```
+
+And we have this result:
+
+|![check45](https://user-images.githubusercontent.com/87819933/201046246-766fcf4b-ec65-487f-bedc-a12e78796478.png)|
+|:--:|
+
+Now we have to merge the two check patterns we previously drawn:
+
+```glsl
+void mainImage(out vec4 fragColor, in vec2 fragCoord)
+{
+  vec2 UV = fragCoord / iResolution.y;
+
+  // First check pattern
+  float squares = 2.0;
+  vec2 truncated_UV = floor(UV * squares);
+  bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
+
+  // Second ckeck pattern
+  squares = sqrt(2.0);
+  UV = rotate(UV, 0.7853);
+  truncated_UV = floor(UV * squares);
+  bool is_brighter2 = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
+
+  // If sum1 is even OR sum2 is even, color is brighter
+  fragColor = vec4(vec3(0.2 + (is_brighter || is_brighter2 ? 0.2 : 0.0)), 1.0);
+}
+```
+
+But that is not really what we expected:
+
+|![check_error](https://user-images.githubusercontent.com/87819933/201046143-220e29d0-ddcd-4b59-a1af-d65abc0b2cc6.png)|
+|:--:|
+
+This is happening because we are using OR boolean operator. When the two check
+patterns are brighter, their intersection is also brighter. Because we want to
+display alternating colors, this is not the behavior we are expecting. We only
+want to display white if only one of the two check patterns is white. To
+achieve this we need to use the XOR boolean operator.You need to replace those
+lines:
+
+```glsl
+  // If sum1 is even OR sum2 is even, color is brighter
+  fragColor = vec4(vec3(0.2 + (is_brighter || is_brighter2 ? 0.2 : 0.0)), 1.0);
+```
+
+with those lines:
+
+```glsl
+  // If sum1 is even XOR sum2 is even, color is brighter
+  fragColor = vec4(vec3(0.2 + (is_brighter ^^ is_brighter2 ? 0.2 : 0.0)), 1.0);
+```
+
+And here we are, our check pattern is done:
+
+|![check_final](https://user-images.githubusercontent.com/87819933/201046062-752f0404-2e74-43d3-b582-3eba90101c9e.png)|
+|:--:|
+
 # 3. Stars
 
 # 4. Details
