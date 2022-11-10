@@ -2,7 +2,7 @@
 procedural pixelized space shaders. Shaders documented are or will be
 integrated in **spaceporn-cli**.
 
-## Before going further
+**Before going further**
 
 Tutorials are not written by a pro graphic programmer. The author did not
 receive a formal shadering formation. The author learned by himself (and from
