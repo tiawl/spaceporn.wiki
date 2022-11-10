@@ -999,6 +999,16 @@ And the expected result:
 |![smooth_swirl](https://user-images.githubusercontent.com/87819933/201047474-70540ca1-ddd2-4afd-bf91-fd19e2b12402.png)|
 |:--:|
 
+## 2.3. Swirls grid
+
 # 3. Stars
+
+## 3.1. A cross
+
+## 3.2. Crosses grid
+
+## 3.3. Randomize the crosses grid
+
+## 3.4. Star types
 
 # 4. Details
