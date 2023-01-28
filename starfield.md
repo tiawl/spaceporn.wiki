@@ -191,7 +191,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   vec2 UV = fragCoord / iResolution.y;
 
   // Unzoom to get a 10 units height grid
-  UV *= 10.;
+  UV *= 10.0;
 
   // Center of the circle
   vec2 center = round(UV);
@@ -283,6 +283,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
   // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
+
+  // Unzoom to get a 10 units height grid
   UV *= 10.0;
 
   vec2 center = round(UV);
@@ -340,6 +342,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
   // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
+
+  // Unzoom to get a 10 units height grid
   UV *= 10.0;
 
   vec2 center = round(UV);
@@ -490,7 +494,10 @@ calls. Here is our new `mainImage()` function:
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
   // Uniformize coordinate system
-  vec2 UV = 10.0 * fragCoord / iResolution.y;
+  vec2 UV = fragCoord / iResolution.y;
+
+  // Unzoom to get a 10 units height grid
+  UV *= 10.0;
 
   // Draw 2 layers of circles grid
   float dist = max(fbmCircles(UV, 0u), fbmCircles(UV, 5u));
@@ -604,7 +611,10 @@ of this tutorial. To achieve this we could add a constant like this:
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
   // Uniformize coordinate system
-  vec2 UV = 10.0 * fragCoord / iResolution.y;
+  vec2 UV = fragCoord / iResolution.y;
+
+  // Unzoom to get a 10 units height grid
+  UV *= 10.0;
 
   float dist = max(fbmCircles(UV, 0u), fbmCircles(UV, 5u));
 
