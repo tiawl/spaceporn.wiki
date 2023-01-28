@@ -125,6 +125,7 @@ This value is our circle radius.
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // Uniformize viewport resolution
@@ -186,6 +187,7 @@ this unzoom, we have to include our new way to draw circles:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // Unzoom to get a 10 units height grid
@@ -279,6 +281,7 @@ Now we can use this on our grid and displace our circles:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
   UV *= 10.0;
 
@@ -335,6 +338,7 @@ cell and `1.0` for the neighbour). So yes it is enough ! Here our new code:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
   UV *= 10.0;
 
@@ -485,6 +489,7 @@ calls. Here is our new `mainImage()` function:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = 10.0 * fragCoord / iResolution.y;
 
   // Draw 2 layers of circles grid
@@ -575,6 +580,7 @@ less this value should decrease:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 uv = fragCoord / iResolution.y;
 
   float fv = fbmVoronoi(uv, 2u);
@@ -597,6 +603,7 @@ of this tutorial. To achieve this we could add a constant like this:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = 10.0 * fragCoord / iResolution.y;
 
   float dist = max(fbmCircles(UV, 0u), fbmCircles(UV, 5u));
@@ -642,6 +649,7 @@ And this is how we have our 4 different colors:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 uv = fragCoord / iResolution.y;
 
   // Unzoom UV cordinates system for the circles grid
@@ -702,6 +710,7 @@ brighter otherwise its odd and the pixel is darker:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // Number of squares vertically
@@ -778,6 +787,7 @@ Finally we use this number to draw the second check pattern:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // 45° rotation
@@ -807,6 +817,7 @@ Now we have to merge the two check patterns we previously drawn:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // First check pattern
@@ -900,6 +911,7 @@ going to use the `max(x, y)` builtin function to keep the returned value to
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // Centering the swirl (if you do not remember why we are doing this to
@@ -965,6 +977,7 @@ Here, the adapted version of our script:
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
+  // Uniformize coordinate system
   vec2 UV = fragCoord / iResolution.y;
 
   // Centering the swirl
