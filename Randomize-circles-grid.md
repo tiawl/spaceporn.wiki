@@ -14,6 +14,7 @@ You can play with these ![shader]() when reading this tutorial.
 
 This tutorial is used in these tutorials:
 - the [parametrize circles grid tutorial](Parametrize-circles-grid)
+- the [randomize swirls grid tutorial](Randomize-swirls-grid)
 
 ### Tutorial
 
@@ -38,8 +39,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Generate values between -0.5 and 0.5
   vec2 displacement = vec2(hash(center, 0u), hash(center, 1u)) - vec2(0.5);
 
-  // Displace the center of our circle
-  float dist = RADIUS - length(UV + displacement - center);
+  // Factorization variable
+  vec2 displaced_cell_center = center + displacement;
+
+  // Translate UV to the origin
+  UV -= displaced_cell_center;
+
+  // Display circles
+  float dist = RADIUS - length(UV);
 
   // Multiply dist by 2.0 for better visibility
   fragColor = vec4(vec3(dist * 2.0), 1.0);
@@ -99,6 +106,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Initialize loop variables
   vec2 cell_center;
   vec2 displacement;
+  vec2 displaced_cell_center;
 
   // Initialize this variable with a minimum value
   float dist = 0.0;
@@ -114,8 +122,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
       // Generate values between -0.5 and 0.5 for current cell
       displacement = vec2(hash(cell_center, 0u), hash(cell_center, 1u)) - vec2(0.5);
 
+      // Factorization variable
+      displaced_cell_center = cell_center + displacement;
+
+      // Translate UV to the origin
+      UV -= displaced_cell_center;
+
       // Keep the maximum light value
-      dist = max(dist, RADIUS - length(UV + displacement - cell_center));
+      dist = max(dist, RADIUS - length(UV));
+
+      // And come back to its place
+      UV += displaced_cell_center;
     }
   }
 
@@ -141,10 +158,10 @@ Adding this one before the main loop:
   float radius;
 ```
 
-Adding this one in the main loop:
+And adding this one in the main loop:
 
 ```glsl
       radius = 0.25 + hash(cell_center, 2u) * 0.5;
 ```
 
-and switching `RADIUS` occurences by `radius`.
+And switching `RADIUS` occurences by `radius`.

@@ -7,7 +7,8 @@ If you did not, you should read it first
 
 ### Related shaders
 
-You can play with these ![shader]() when reading this tutorial.
+You can play with these ![shader](https://www.shadertoy.com/view/XlGcRh) when
+reading this tutorial.
 
 ### Going further
 

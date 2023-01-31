@@ -13,6 +13,7 @@ You can play with these ![shader]() when reading this tutorial.
 
 This tutorial is used in these tutorials:
 - the [randomize circles grid tutorial](Randomize-circles-grid)
+- the [swirls grid tutorial](Circles-grid)
 
 ### Tutorial
 

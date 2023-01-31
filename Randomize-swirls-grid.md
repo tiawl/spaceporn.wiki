@@ -1,7 +1,9 @@
 ### Before starting
 
 This tutorial is following:
-- the [swirl tutorial](Swirl)
+- the [swirls grid tutorial](Circles-grid)
+- the [random tutorial](Random)
+- the [randomize circles grid tutorial](Randomize-circles-grid)
 
 If you did not, you should read it first
 
@@ -19,59 +21,13 @@ This tutorial is used in these tutorials:
 
 ### Tutorial
 
-For this section we are going to use the same method we used previously with
-circles to make more swirls.
+This tutorial will not go deeply in details because we already did this
+in other tutorials. Instead of copy-pasting what is already written in
+[this tutorial](Swirl) and [this tutorial](Circles-grid), I let you try to
+understand how you could use what we already made to draw a beautiful swirls
+grid. Here the expected result:
 
 ```glsl
-uvec3 pcg3d(uvec3 v)
-{
-  v = v * 1664525u + 1013904223u;
-
-  v.x += v.y * v.z;
-  v.y += v.z * v.x;
-  v.z += v.x * v.y;
-
-  v ^= v >> 16u;
-
-  v.x += v.y * v.z;
-  v.y += v.z * v.x;
-  v.z += v.x * v.y;
-
-  return v;
-}
-
-float hash(vec2 s, uint hash_seed)
-{
-  float res;
-  uvec4 u = uvec4(s, uint(s.x) ^ uint(s.y), uint(s.x) + uint(s.y));
-  uvec3 p = pcg3d(uvec3(u.x, u.y, hash_seed));
-  res = float(p) * (1.0 / float(0xffffffffu));
-  return res;
-}
-
-vec2 rotate(vec2 UV, float angle)
-{
-  return UV * mat2(cos(angle), -sin(angle),
-                   sin(angle),  cos(angle));
-}
-
-vec3 trianglesTexture(vec2 UV)
-{
-  // First check texture
-  float squares = 2.0;
-  vec2 truncated_UV = floor(UV * squares);
-  bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
-
-  // Second check texture
-  squares = sqrt(2.0);
-  UV = rotate(UV, 0.7853);
-  truncated_UV = floor(UV * squares);
-  bool is_brighter2 = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
-
-  // Triangles texture
-  return vec3(0.2 + (is_brighter ^^ is_brighter2 ? 0.2 : 0.0));
-}
-
 #define RADIUS 0.5
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
@@ -132,3 +88,52 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   fragColor = vec4(rotated_texture, 1.0);
 }
 ```
+
+We can randomize the rotation angle and the rotation direction by adding those
+lines before the main loop:
+
+```glsl
+  float direction;
+  float intensity;
+```
+
+Adding this one in the main loop:
+
+```glsl
+      // Generate value between -1.5 and 1.5
+      angle = hash(cell_center, 2u) * 3.0 - 1.5;
+      direction = sign(angle);
+      intensity = abs(angle);
+```
+
+And replacing this one in the main loop:
+
+```glsl
+      angle = smoothstep(0.0, RADIUS, dist);
+```
+
+By this one:
+
+```glsl
+      angle = smoothstep(0.0, RADIUS, dist * intensity) * direction;
+```
+
+We can also randomize the radius by removing this line:
+
+```glsl
+#define RADIUS 0.5
+```
+
+Adding this one before the main loop:
+
+```glsl
+  float radius;
+```
+
+And adding this one in the main loop:
+
+```glsl
+      radius = 0.25 + hash(cell_center, 2u) * 0.5;
+```
+
+And switching `RADIUS` occurences by `radius`.
