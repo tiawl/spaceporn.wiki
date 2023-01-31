@@ -60,8 +60,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Center of the circle
   vec2 center = round(UV);
 
-  // Revert color value and give a radius to the light depending how far the pixel is from the center
-  float dist = RADIUS - length(UV - center);
+  // Translate to the origin
+  UV -= center;
+
+  // Revert color value and give a radius to the light depending how far the pixel is from the circle center
+  float dist = RADIUS - length(UV);
 
   // Multiply dist by 2.0 for better visibility
   fragColor = vec4(vec3(dist * 2.0), 1.0);
@@ -70,6 +73,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 
 And we have a beautiful circles grid:
 
-|[[media/grid.png]]|
+|[[media/circles_grid.png]]|
 |:--:|
 

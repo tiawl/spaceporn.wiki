@@ -120,7 +120,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   UV = rotate(UV, 0.7853);
 
   // Number of squares with a size equal to the diagonal length of a square from the first check texture 
-  float squares = sqrt(2.0);
+  float squares = 1.41421;
 
   // Split UV cordinates system into squares
   vec2 truncated_UV = floor(UV * squares);
@@ -152,7 +152,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
 
   // Second ckeck texture
-  squares = sqrt(2.0);
+  squares = 1.41421;
   UV = rotate(UV, 0.7853);
   truncated_UV = floor(UV * squares);
   bool is_brighter2 = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;

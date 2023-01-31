@@ -5,7 +5,7 @@ This tutorial is following:
 
 If you did not, you should read it first
 
-You can also read, but it is optional:
+And optionally, you can also read:
 - the [triangles texture tutorial](Triangles-texture)
 
 ### Related shaders
@@ -15,7 +15,7 @@ You can play with these ![shader]() when reading this tutorial.
 ### Going further
 
 This tutorial is used in these tutorials:
--
+- the [swirls grid tutorial](Swirls-grid)
 
 ### Tutorial
 
@@ -68,7 +68,7 @@ vec3 trianglesTexture(vec2 UV)
   bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
 
   // Second check texture
-  squares = sqrt(2.0);
+  squares = 1.41421;
   UV = rotate(UV, 0.7853);
   truncated_UV = floor(UV * squares);
   bool is_brighter2 = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
@@ -87,14 +87,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Centering the swirl
   UV -= 0.5 * iResolution.xy / iResolution.y;
 
-  // Rotation angle of the circled swirl
-  float rotation = max(RADIUS - length(UV), 0.0);
+  // Shape a circled swirl
+  float dist = RADIUS - length(UV);
+
+  // Rotation angle swirl
+  float angle = max(dist, 0.0);
 
   // Increase rotation for better visibility
-  rotation *= 5.0;
+  angle *= 5.0;
 
   // Displace UV into a swirl
-  UV = rotate(UV, rotation);
+  UV = rotate(UV, angle);
 
   // You can replace this function by your own texture
   vec3 rotated_texture = trianglesTexture(UV);
@@ -143,7 +146,7 @@ vec3 trianglesTexture(vec2 UV)
   bool is_brighter = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
 
   // Second check texture
-  squares = sqrt(2.0);
+  squares = 1.41421;
   UV = rotate(UV, 0.7853);
   truncated_UV = floor(UV * squares);
   bool is_brighter2 = mod(truncated_UV.x + truncated_UV.y, 2.0) < 1.0;
@@ -162,8 +165,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Centering the swirl
   UV -= 0.5 * iResolution.xy / iResolution.y;
 
+  // Shape a circled swirl
+  float dist = RADIUS - length(UV);
+
   // Smooth rotation angle of the circled swirl
-  float rotation = smoothstep(0.0, RADIUS, RADIUS - length(UV));
+  float rotation = smoothstep(0.0, RADIUS, dist);
 
   // Increase rotation for better visibility
   rotation *= 2.23607;

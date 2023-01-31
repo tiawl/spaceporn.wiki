@@ -9,6 +9,7 @@ After this tutorial you can read:
 - the [circled light tutorial](Circled-light)
 - the [triangles texture tutorial](Triangles-texture)
 - the [swirl tutorial](Swirl)
+- the [random tutorial](Random)
 
 ### Required tool
 
