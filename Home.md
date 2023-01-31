@@ -1,5 +1,5 @@
-**spaceporn-doc** is a list of GLSL tutorials and online fragment shaders
-about procedural pixelized space shaders. Shaders documented are or will be
+**spaceporn-doc** is a list of GLSL tutorials and online fragment shaders to
+generate procedural pixelized space content. Shaders documented are or will be
 integrated in **spaceporn-cli**.
 
 ### Before going further
