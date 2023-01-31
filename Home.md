@@ -26,11 +26,11 @@ functions (*abs()*, *sin()*, *floor()*, *fract()*, *length()*, ...).
 If not, you can follow this tutorial but it will not be easy. So the authors
 advise you to do some reading/testing first.
 
-## Contributing
+### Contributing
 
 Here are the [instructions](CONTRIBUTING).
 
-## Available tutorials
+### Available tutorials
 
 - [Setup](Setup)
 - [Circled light](Circled-light) (in progress)
