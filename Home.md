@@ -41,3 +41,8 @@ Here are the [instructions](CONTRIBUTING).
 - [Swirl](Swirl) (in progress)
 - [Swirls grid](Swirls-grid) (in progress)
 - [Randomize swirls grid](Randomize-swirls-grid) (in progress)
+
+### Online shaders
+
+- [swirl planet](https://www.shadertoy.com/view/NdjyDV)
+- [starfield](https://www.shadertoy.com/view/fsjBzy)
