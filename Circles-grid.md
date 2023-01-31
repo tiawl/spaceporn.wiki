@@ -24,11 +24,11 @@ comparing each pixel coordinates to each circle we want to draw. An usual way
 to achieve this is to draw a grid of primitives (here our primitive is a
 circle).
 
-As mentioned in the the [circled light tutorial](Circled-light), the
-`length(v)` builtin function returns the length of its parameter: the vector
-`v`. A vector is expressed by the substraction between its 2 points. The
-center of our first circle was the origin. So the other point of each of our
-vectors was the origin and we used `length(UV)` as a simplified version of
+As mentioned in the [circled light tutorial](Circled-light), the `length(v)`
+builtin function returns the length of its parameter: the vector `v`. A vector
+is expressed by the substraction between its 2 points. The center of our first
+circle was the origin. So the other point of each of our vectors was the
+origin and we used `length(UV)` as a simplified version of
 `length(UV - vec2(0.0))`. But now we are drawing more than 1 circle and each
 of them has an unique center. For each circle, its center will be an integer
 point of our viewport. We will call this point `i`. So for each pixel of our
@@ -42,6 +42,11 @@ nearest integer to `v.y` is `5`. So `vec2 i = vec2(9.0, 5.0)`.
 
 The `round(x)` builtin function returns the nearest integer to `x`. This is
 exactly what we need to find the center of our circles.
+
+After that we need to translate our UV coordinates to the origin. We can
+achieve this by substracting the center of our circle to the UV coordinates.
+This allow us to consider the center of our circle as the origin. And we can
+use again the `length(UV)` builtin function to display a circle.
 
 We are going to use a 10 units height grid. First before drawing anything, we
 are going to apply an unzoom to fully display this grid. After this unzoom, we
@@ -64,7 +69,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   // Translate to the origin
   UV -= center;
 
-  // Revert color value and give a radius to the light depending how far the pixel is from the circle center
+  // Revert color value and give a radius to the light depending how far the pixel is from the origin
   float dist = RADIUS - length(UV);
 
   // Multiply dist by 2.0 for better visibility
