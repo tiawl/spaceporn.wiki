@@ -4,7 +4,7 @@
 about procedural pixelized space shaders. Shaders documented are or will be
 integrated in **spaceporn-cli**.
 
-## Before going further
+### Before going further
 
 Tutorials are not written by a pro graphic programmer. The author did not
 receive a formal shadering formation. The author learned by himself (and from
@@ -13,7 +13,7 @@ understand them. This is why:
 - tutorials can leak some knowledges and/or precision,
 - articles/tutorials are linked as mush as possible.
 
-**Prerequites**
+### Prerequites
 
 The author assumes:
 - you have maths knowledges (or at least curious and not afraid about
@@ -28,13 +28,15 @@ advise you to do some reading/testing first.
 
 ## Contributing
 
-Here are the [instructions](CONTRIBUTING.md).
+Here are the [instructions](CONTRIBUTING).
 
 ## Available tutorials
 
-- [starfield](starfield/README.md) (in progress)
-
-## Online shaders
-
-- [swirl planet](https://www.shadertoy.com/view/NdjyDV)
-- [starfield](https://www.shadertoy.com/view/fsjBzy)
+- [Setup](Setup)
+- [Circled light](Circled-light) (in progress)
+- [Circles grid](Circles-grid) (in progress)
+- [Randomize circles grid](Randomize-circles-grid) (in progress)
+- [Parametrize circled grid](Parametrize-circles-grid) (in progress)
+- [Cloud shape](Cloud-shape) (in progress)
+- [Triangles texture](Triangles-texture) (in progress)
+- [Swirl](Swirl) (in progress)

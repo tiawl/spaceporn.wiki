@@ -1,7 +1,7 @@
 ### Before starting
 
 If you did not, you should read:
-- the [home page](home).
+- the [home page](home)
 
 ### Going further
 

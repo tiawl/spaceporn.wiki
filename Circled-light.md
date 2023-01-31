@@ -1,7 +1,8 @@
 ### Before starting
 
 This tutorial is following:
-- the [setup tutorial](Setup).
+- the [setup tutorial](Setup)
+
 If you did not, you should read it first
 
 ### Related shaders

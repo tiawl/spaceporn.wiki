@@ -1,7 +1,8 @@
 ### Before starting
 
 This tutorial is following:
-- the [setup tutorial](Setup).
+- the [setup tutorial](Setup)
+
 If you did not, you should read it first
 
 The final result of this tutorial is not used in other tutorials. The main
