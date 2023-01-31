@@ -1,7 +1,7 @@
 ### Before starting
 
 This tutorial is following:
-- the [swirls grid tutorial](Circles-grid)
+- the [swirls grid tutorial](Swirls-grid)
 - the [random tutorial](Random)
 - the [randomize circles grid tutorial](Randomize-circles-grid)
 
@@ -23,9 +23,14 @@ This tutorial is used in these tutorials:
 
 This tutorial will not go deeply in details because we already did this
 in other tutorials. Instead of copy-pasting what is already written in
-[this tutorial](Swirl) and [this tutorial](Circles-grid), I let you try to
-understand how you could use what we already made to draw a beautiful swirls
-grid. Here the expected result:
+[this tutorial](Swirls-grid) and [this tutorial](Randomize-circles-grid), I
+let you try to understand how you could use what we already made to randomize
+the position of our swirls. Here the expected result:
+
+|[[media/rd_pos_swirls_grid.png]]|
+|:--:|
+
+And here the fully commented answer:
 
 ```glsl
 #define RADIUS 0.5
@@ -89,15 +94,16 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-We can randomize the rotation angle and the rotation direction by adding those
-lines before the main loop:
+If you want to go further, we can randomize the rotation angle and the
+rotation direction by adding those lines before the main loop:
 
 ```glsl
   float direction;
   float intensity;
 ```
 
-Adding this one in the main loop:
+Adding this one in the main loop after
+`displacement = vec2(hash(cell_center, 0u), hash(cell_center, 1u)) - vec2(0.5);`:
 
 ```glsl
       // Generate value between -1.5 and 1.5
@@ -130,10 +136,16 @@ Adding this one before the main loop:
   float radius;
 ```
 
-And adding this one in the main loop:
+Adding this one in the main loop after
+`displacement = vec2(hash(cell_center, 0u), hash(cell_center, 1u)) - vec2(0.5);`:
 
 ```glsl
-      radius = 0.25 + hash(cell_center, 2u) * 0.5;
+      radius = 0.25 + hash(cell_center, 3u) * 0.5;
 ```
 
 And switching `RADIUS` occurences by `radius`.
+
+To finally display:
+
+|[[media/rd_swirls_grid.png]]|
+|:--:|

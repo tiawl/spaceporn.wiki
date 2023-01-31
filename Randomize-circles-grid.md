@@ -158,7 +158,8 @@ Adding this one before the main loop:
   float radius;
 ```
 
-And adding this one in the main loop:
+And adding this one in the main loop after
+`displacement = vec2(hash(cell_center, 0u), hash(cell_center, 1u)) - vec2(0.5);`:
 
 ```glsl
       radius = 0.25 + hash(cell_center, 2u) * 0.5;
