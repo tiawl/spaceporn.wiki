@@ -41,6 +41,7 @@ Here are the [instructions](CONTRIBUTING).
 - [Swirl](Swirl) (in progress)
 - [Swirls grid](Swirls-grid) (in progress)
 - [Randomize swirls grid](Randomize-swirls-grid) (in progress)
+- [Nebula](Nebula) (in progress)
 
 ### Online shaders
 
