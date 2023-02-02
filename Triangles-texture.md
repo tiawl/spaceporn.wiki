@@ -12,7 +12,7 @@ want to highlight your swirls and skip this tutorial.
 
 ### Related shaders
 
-You can play with these ![shader]() when reading this tutorial.
+You can play with these [shader]() when reading this tutorial.
 
 ### Going further
 
