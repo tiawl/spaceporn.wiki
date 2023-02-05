@@ -115,4 +115,3 @@ Here the expected result:
 
 |[[media/final_1_5.png]]|
 |:--:|
-
