@@ -113,6 +113,5 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 
 Here the expected result:
 
-
 |[[media/final_1_5.png]]|
 |:--:|
