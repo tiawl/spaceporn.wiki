@@ -1,6 +1,6 @@
-The **spaceporn-wiki** is a list of GLSL tutorials and online fragment shaders
+The **spacedream-wiki** is a list of GLSL tutorials and online fragment shaders
 to generate procedural pixelized space content. Shaders documented are or will
-be integrated in the **spaceporn-cli**.
+be integrated in the **spacedream-cli**.
 
 ### Before going further
 
