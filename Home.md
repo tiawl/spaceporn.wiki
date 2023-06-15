@@ -35,7 +35,7 @@ Here are the [instructions](CONTRIBUTING).
 - [Circles grid](Circles-grid) (in progress)
 - [Random](Random)
 - [Randomize circles grid](Randomize-circles-grid) (in progress)
-- [Parametrize circled grid](Parametrize-circles-grid) (in progress)
+- [Parametrize circles grid](Parametrize-circles-grid) (in progress)
 - [Cloud shape](Cloud-shape) (in progress)
 - [Triangles texture](Triangles-texture) (in progress)
 - [Swirl](Swirl) (in progress)
