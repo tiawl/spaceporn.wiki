@@ -27,4 +27,4 @@ you think you found:
 
 - `2` Sharing an article/tutorial which could allow a better understanding of
 a tutorial aspect.
-- `3` For a tutorial request of the **spaceporn-cli** graphic content.
+- `3` For a tutorial request of the **spaceporn-gen** graphic content.
